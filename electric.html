@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xe điện Mercedes-EQ | Mercedes-Benz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="electric">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero ev-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span>Xe điện</div>
+        <span class="eyebrow" style="color:var(--accent)">Mercedes-EQ</span>
+        <h1>Electric now has a Mercedes</h1>
+        <p>Dải sản phẩm thuần điện Mercedes-EQ: sang trọng, mạnh mẽ, yên tĩnh và không phát thải – với quãng đường đến <b id="max-range"></b> cho một lần sạc.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="toolbar">
+          <div class="ev-filter" id="ev-filter" style="margin:0">
+            <label class="chip"><input type="radio" name="body" value="" checked><span>Tất cả</span></label>
+            <label class="chip"><input type="radio" name="body" value="SUV"><span>SUV</span></label>
+            <label class="chip"><input type="radio" name="body" value="Sedan"><span>Sedan</span></label>
+          </div>
+          <div class="toolbar-right">
+            <select class="select" id="ev-sort" aria-label="Sắp xếp">
+              <option value="price_asc">Giá: thấp đến cao</option>
+              <option value="price_desc">Giá: cao xuống thấp</option>
+              <option value="range_desc">Quãng đường: xa nhất</option>
+              <option value="power_desc">Công suất: cao nhất</option>
+            </select>
+          </div>
+        </div>
+        <div class="ev-list" id="ev-list"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="ev-calc">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow" style="color:var(--muted)">Công cụ</span><h2>Ước tính chi phí sạc</h2>
+          <p>Nhập quãng đường di chuyển và giá điện để ước tính chi phí năng lượng mỗi tháng của từng mẫu xe.</p></div></div>
+        <form class="form-grid reveal" id="calc-form" style="grid-template-columns:repeat(3,1fr);align-items:end">
+          <div class="field"><label for="km">Quãng đường mỗi tháng (km)</label><input class="input" id="km" type="number" min="100" max="20000" step="100" value="1500"></div>
+          <div class="field"><label for="kwh-price">Giá điện (đ/kWh)</label><input class="input" id="kwh-price" type="number" min="1000" max="10000" step="100" value="3500"></div>
+          <div class="field"><label for="fuel-price">So với xăng (đ/lít)</label><input class="input" id="fuel-price" type="number" min="10000" max="50000" step="500" value="21000"></div>
+        </form>
+        <div class="compare-wrap" style="margin-top:28px"><table class="spec-table" id="calc-table"></table></div>
+        <p class="muted" style="font-size:12px;margin-top:10px">Ước tính dựa trên mức tiêu thụ công bố (WLTP); chi phí thực tế phụ thuộc điều kiện vận hành. Xe xăng so sánh: mức tiêu thụ 8 L/100 km.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/art.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/electric.js"></script>
+</body>
+</html>

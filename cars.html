@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dòng xe | Mercedes-Benz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cars">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span>Dòng xe</div>
+        <h1>Tất cả mẫu xe</h1>
+        <p>Tìm chiếc Mercedes-Benz phù hợp với bạn – lọc theo dòng xe, phân khúc, nhiên liệu, công suất và mức giá.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container listing">
+        <aside class="filters" id="filters" aria-label="Bộ lọc">
+          <h3>Bộ lọc <button class="linklike" id="filters-close" style="font-size:22px" aria-label="Đóng bộ lọc">×</button></h3>
+          <form id="filter-form">
+            <div class="filter-group"><h4>Dòng xe</h4><div id="f-line"></div></div>
+            <div class="filter-group"><h4>Phân khúc</h4><div class="chip-group" id="f-segment"></div></div>
+            <div class="filter-group"><h4>Mức giá</h4><div class="chip-group" id="f-price"></div>
+              <h4 style="margin-top:16px">Thứ tự giá</h4>
+              <div class="chip-group">
+                <label class="chip"><input type="radio" name="order" value="price_asc"><span>Tăng dần</span></label>
+                <label class="chip"><input type="radio" name="order" value="price_desc"><span>Giảm dần</span></label>
+              </div></div>
+            <div class="filter-group"><h4>Nhiên liệu</h4><div class="chip-group" id="f-fuel"></div></div>
+            <div class="filter-group"><h4>Công suất động cơ</h4><div class="chip-group" id="f-power"></div></div>
+            <div class="filter-group"><h4>Số chỗ ngồi</h4><div class="chip-group" id="f-seats"></div></div>
+            <div class="filter-group"><h4>Tình trạng xe</h4><div id="f-condition"></div></div>
+            <button type="button" class="btn btn-outline btn-block" id="clear-filters">Xoá tất cả bộ lọc</button>
+          </form>
+        </aside>
+
+        <div>
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input class="input" type="search" id="q" placeholder="Tìm theo tên xe..." aria-label="Tìm xe theo tên">
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline btn-sm filter-open" id="filters-open">Bộ lọc</button>
+              <select class="select" id="sort" aria-label="Sắp xếp">
+                <option value="default">Sắp xếp: Nổi bật</option>
+                <option value="price_asc">Giá: thấp đến cao</option>
+                <option value="price_desc">Giá: cao xuống thấp</option>
+                <option value="name_asc">Tên xe: A → Z</option>
+                <option value="name_desc">Tên xe: Z → A</option>
+                <option value="power_desc">Công suất: cao nhất</option>
+              </select>
+            </div>
+          </div>
+          <div class="active-filters" id="active-filters"></div>
+          <p class="result-count" id="result-count"></p>
+          <div class="grid grid-3" id="car-grid"></div>
+          <nav class="pagination" id="pagination" aria-label="Phân trang"></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/art.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/cars.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký lái thử | Mercedes-Benz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="test-drive">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span>Đăng ký lái thử</div>
+        <h1>Đăng ký lái thử</h1>
+        <p>Trải nghiệm cảm giác cầm lái Mercedes-Benz tại đại lý gần bạn. Hoàn toàn miễn phí – tư vấn viên sẽ xác nhận lịch hẹn trong vòng 24 giờ.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container td-layout">
+        <form id="td-form" novalidate>
+          <h2 style="font-size:28px">1. Thông tin khách hàng</h2>
+          <div class="form-grid" style="margin-bottom:36px">
+            <div class="field"><label for="full_name">Họ và tên <span class="req">*</span></label><input class="input" id="full_name" name="full_name" autocomplete="name" placeholder="Nguyễn Văn A"><div class="field-error"></div></div>
+            <div class="field"><label for="phone">Số điện thoại <span class="req">*</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0912 345 678"><div class="field-error"></div></div>
+            <div class="field full"><label for="email">Email <span class="req">*</span></label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="ten@email.com"><div class="field-error"></div></div>
+          </div>
+
+          <h2 style="font-size:28px">2. Đại lý & mẫu xe</h2>
+          <div class="form-grid" style="margin-bottom:36px">
+            <div class="field"><label for="city">Tỉnh/thành phố <span class="req">*</span></label><select class="select" id="city" name="city"></select><div class="field-error"></div></div>
+            <div class="field"><label for="dealer_id">Đại lý mong muốn <span class="req">*</span></label><select class="select" id="dealer_id" name="dealer_id"></select><div class="field-error"></div></div>
+            <div class="field"><label for="car_id">Dòng xe muốn lái thử <span class="req">*</span></label><select class="select" id="car_id" name="car_id"></select><div class="field-error"></div></div>
+            <div class="field"><label for="version_id">Phiên bản xe <span class="req">*</span></label><select class="select" id="version_id" name="version_id"></select><div class="field-error"></div></div>
+          </div>
+
+          <h2 style="font-size:28px">3. Thời gian</h2>
+          <div class="form-grid">
+            <div class="field full"><label for="drive_date">Ngày đăng ký lái thử <span class="req">*</span></label><input class="input" id="drive_date" name="drive_date" type="date"><div class="field-error"></div></div>
+            <div class="field full"><label>Khung giờ đăng ký <span class="req">*</span></label>
+              <div class="slot-grid" id="slots"></div><input type="hidden" name="time_slot" id="time_slot"><div class="field-error"></div></div>
+            <div class="field full"><label for="note">Ghi chú</label><textarea class="textarea" id="note" name="note" placeholder="Yêu cầu đặc biệt (lái thử trên cao tốc, đón tại nhà...)"></textarea></div>
+            <div class="field full"><label class="check"><input type="checkbox" name="agree" id="agree"> Tôi đồng ý để Mercedes-Benz liên hệ xác nhận lịch hẹn và đã đọc <button type="button" class="linklike" data-policy="privacy" style="text-decoration:underline">chính sách bảo mật</button>.</label><div class="field-error"></div></div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
+            <button class="btn btn-dark" type="submit">Gửi đăng ký</button>
+            <button class="btn btn-outline" type="reset">Nhập lại</button>
+          </div>
+        </form>
+
+        <aside class="td-summary" aria-live="polite">
+          <img id="sum-img" alt="">
+          <div class="td-summary-body">
+            <span class="eyebrow" style="margin-bottom:6px">Tóm tắt lịch hẹn</span>
+            <h3 id="sum-name" style="font-size:22px;margin:0">Chưa chọn xe</h3>
+            <div id="sum-price" style="color:var(--silver)"></div>
+            <dl>
+              <dt>Phiên bản</dt><dd id="sum-ver">—</dd>
+              <dt>Đại lý</dt><dd id="sum-dealer">—</dd>
+              <dt>Ngày</dt><dd id="sum-date">—</dd>
+              <dt>Khung giờ</dt><dd id="sum-slot">—</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-sm section--soft hidden" id="my-bookings">
+      <div class="container">
+        <div class="section-head"><div><h2 style="font-size:32px">Lịch hẹn của bạn</h2><p>Các đăng ký đã gửi từ trình duyệt này và trạng thái xử lý.</p></div></div>
+        <div class="compare-wrap"><table class="spec-table" id="my-table"></table></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/art.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/test-drive.js"></script>
+</body>
+</html>

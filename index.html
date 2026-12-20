@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercedes-Benz | The best or nothing</title>
+  <meta name="description" content="Mercedes-Benz – giới thiệu và phân phối xe ô tô hạng sang: C-Class, E-Class, S-Class, GLC, GLE, GLS, Mercedes-AMG và Mercedes-EQ.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home" data-hero="1">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-label="Banner chính">
+      <div id="hero-slides"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Mercedes-Benz Việt Nam</span>
+        <h1>THE BEST<br>OR NOTHING</h1>
+        <p class="lead">Đẳng cấp vượt thời gian – Công nghệ dẫn đầu tương lai</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lines">Khám phá các dòng xe</a>
+          <a class="btn btn-ghost-light" href="test-drive.html">Đăng ký lái thử</a>
+        </div>
+      </div>
+      <div class="hero-arrows"><button id="hero-prev" aria-label="Ảnh trước">‹</button><button id="hero-next" aria-label="Ảnh sau">›</button></div>
+      <div class="hero-dots" id="hero-dots"></div>
+      <div class="hero-caption" id="hero-caption"></div>
+    </section>
+
+    <section class="section" id="lines">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow" style="color:var(--muted)">Dòng xe</span><h2>Các dòng xe Mercedes-Benz</h2>
+            <p>Từ sedan hạng sang, SUV đa dụng, xe hiệu suất cao Mercedes-AMG đến xe thuần điện Mercedes-EQ.</p></div>
+          <a class="link-arrow" href="cars.html">Xem tất cả mẫu xe</a>
+        </div>
+        <div class="grid grid-4" id="line-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="featured">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow" style="color:var(--muted)">Nổi bật</span><h2>Mẫu xe được quan tâm</h2>
+            <p>Những mẫu xe được khách hàng lựa chọn nhiều nhất trong năm.</p></div>
+          <a class="link-arrow" href="compare.html">So sánh các mẫu xe</a>
+        </div>
+        <div class="grid grid-4" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="technology">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Khám phá</span><h2>Công nghệ dẫn đầu</h2>
+            <p>Mỗi chiếc Mercedes-Benz là tổng hoà của hơn một thế kỷ đổi mới – từ phanh ABS, túi khí đến trí tuệ nhân tạo.</p></div>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-visual reveal"><img id="tech-img" alt="Minh hoạ công nghệ"></div>
+          <ul class="tech-list reveal reveal-delay-1" id="tech-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow" style="color:var(--muted)">Dịch vụ</span><h2>Đồng hành cùng bạn</h2>
+            <p>Trải nghiệm dịch vụ đạt chuẩn Mercedes-Benz toàn cầu tại hệ thống đại lý trên cả nước.</p></div>
+        </div>
+        <div class="grid grid-4" id="service-grid"></div>
+      </div>
+    </section>
+
+    <section class="cta-band" id="ev-cta">
+      <div class="container reveal">
+        <span class="eyebrow">Mercedes-EQ</span>
+        <h2>Tương lai thuần điện. Quãng đường lên đến 769 km.</h2>
+        <p style="color:rgba(255,255,255,.75);max-width:520px">EQA, EQB, EQE, EQS và EQS SUV – trải nghiệm vận hành êm ái, mạnh mẽ và không phát thải.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="electric.html">Khám phá xe điện</a><a class="btn btn-ghost-light" href="test-drive.html?fuel=dien">Lái thử xe điện</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/art.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tìm đại lý | Mercedes-Benz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dealers">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span>Tìm đại lý</div>
+        <h1>Tìm đại lý & liên hệ</h1>
+        <p>Hệ thống showroom và xưởng dịch vụ Mercedes-Benz trên toàn quốc. Tìm đại lý gần bạn, xem bản đồ và chỉ đường.</p>
+      </div>
+    </section>
+    <section class="section-sm">
+      <div class="container">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="input" type="search" id="dq" placeholder="Tìm đại lý theo tên hoặc địa chỉ..." aria-label="Tìm đại lý">
+          </div>
+          <div class="toolbar-right"><select class="select" id="dcity" aria-label="Lọc theo tỉnh/thành phố"></select></div>
+        </div>
+        <div class="chip-group" id="city-chips" style="margin-bottom:24px"></div>
+        <p class="result-count" id="dcount"></p>
+        <div class="grid grid-3" id="dealer-grid"></div>
+        <p class="notice" style="margin-top:40px">Danh sách đại lý là dữ liệu mẫu của bản demo. Nút "Chỉ đường" mở Google Maps với địa chỉ của đại lý.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/art.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/dealers.js"></script>
+</body>
+</html>

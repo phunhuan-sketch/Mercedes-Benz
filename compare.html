@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>So sánh xe | Mercedes-Benz</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="compare">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a><span>/</span><a href="cars.html">Dòng xe</a><span>/</span>So sánh xe</div>
+        <h1>So sánh xe</h1>
+        <p>So sánh song song tối đa 3 mẫu xe Mercedes-Benz. Các thông số khác nhau được đánh dấu để bạn dễ dàng lựa chọn.</p>
+      </div>
+    </section>
+    <section class="section-sm">
+      <div class="container">
+        <div class="compare-options">
+          <label class="check"><input type="checkbox" id="opt-diff" checked> Đánh dấu thông số khác biệt</label>
+          <label class="check"><input type="checkbox" id="opt-only"> Chỉ hiển thị thông số khác biệt</label>
+          <button class="btn btn-outline btn-sm" id="clear-compare" style="margin-left:auto">Xoá tất cả</button>
+        </div>
+        <div class="compare-wrap"><table class="compare-table" id="compare-table"></table></div>
+        <p class="muted" style="font-size:13px;margin-top:16px"><span style="color:var(--accent)">●</span> Thông số khác biệt giữa các xe &nbsp;·&nbsp; <span style="color:var(--success);font-weight:600">Chữ xanh</span>: giá thấp nhất / công suất, mô-men xoắn cao nhất / tăng tốc nhanh nhất.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/art.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pages/compare.js"></script>
+</body>
+</html>
