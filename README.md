@@ -1,5 +1,8 @@
 # Website Mercedes-Benz (bản demo frontend)
 
+> **Báo cáo nộp bài**: Xem chi tiết tại [BAO_CAO.md](BAO_CAO.md).  
+> **Website trực tuyến (GitHub Pages)**: https://phunhuan-sketch.github.io/mercedes-benz/
+
 Website giới thiệu và kinh doanh xe Mercedes-Benz viết bằng **HTML5, CSS3, JavaScript thuần**, không framework. Phần máy chủ chỉ có `server.py` (Python, không cần cài thêm gì) để phục vụ file và làm trung gian cho chatbot. Dữ liệu chạy trên **SQLite trong trình duyệt** (sql.js) và được lưu lại trong LocalStorage.
 
 ## Chạy website

@@ -1,0 +1,12 @@
+# Không commit API key và file bí mật
+openrouter.txt
+**/openrouter.txt
+.env
+.env.*
+
+# Cấu hình IDE / local & file hệ thống
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
