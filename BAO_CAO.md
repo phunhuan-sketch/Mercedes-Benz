@@ -70,5 +70,6 @@ Mọi trang đều dùng chung thanh điều hướng **Header**, **Footer**, **
 
 ## 5. Đường dẫn nộp bài (GitHub & Website Deploy)
 
-- **Link GitHub (Source code & Báo cáo)**: `https://github.com/phunhuan-sketch/mercedes-benz`
-- **Link Website đã deploy (GitHub Pages)**: `https://phunhuan-sketch.github.io/mercedes-benz/`
+- **Link GitHub (Source code & Báo cáo)**: https://github.com/phunhuan-sketch/Mercedes-Benz
+- **Link Báo cáo trực tiếp**: https://github.com/phunhuan-sketch/Mercedes-Benz/blob/main/BAO_CAO.md
+- **Link Website đã deploy (GitHub Pages)**: https://phunhuan-sketch.github.io/Mercedes-Benz/
