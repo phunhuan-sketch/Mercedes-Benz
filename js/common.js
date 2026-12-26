@@ -383,6 +383,24 @@
     $('#open-account').addEventListener('click', openAccount);
   }
 
+  /* ---------- Google Maps (không cần khóa API) ---------- */
+  // Google hay ghim sai khi địa chỉ có "Số", tên phường, "Q.", "TP." nên bỏ các phần này: "38 Tôn Đức Thắng, Hồ Chí Minh"
+  const mapQuery = (d) => encodeURIComponent(d.address.split(',').map((x) => x.trim())
+    .filter((x) => x && !/^(P\.|Phường|Quận \d)/i.test(x))
+    .map((x) => x.replace(/^(Số|Q\.|Quận|TP\.)\s*/i, '')).join(', '));
+  const maps = {
+    view: (d) => `https://www.google.com/maps/search/?api=1&query=${mapQuery(d)}`,
+    dir: (d) => `https://www.google.com/maps/dir/?api=1&destination=${mapQuery(d)}`,
+    frame: (d, attrs = '') => `<iframe class="map-frame" ${attrs} loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+      title="Bản đồ ${esc(d.name)}" src="https://www.google.com/maps?q=${mapQuery(d)}&hl=vi&z=15&output=embed"></iframe>`
+  };
+  /** Bản đồ nhỏ ở chân trang: showroom Quận 1, nếu đã bị xoá thì lấy đại lý đầu tiên */
+  function footerMap() {
+    const host = $('#footer-map');
+    const d = host && DB.get("SELECT * FROM dealers ORDER BY name LIKE '%Quận 1' DESC, id LIMIT 1");
+    if (d) host.innerHTML = `${maps.frame(d)}<a href="${maps.view(d)}" target="_blank" rel="noopener">${esc(d.name)} – mở Google Maps</a>`;
+  }
+
   function renderFooter() {
     const host = $('#site-footer');
     if (!host) return;
@@ -412,11 +430,12 @@
             <li class="dealer-line" style="color:inherit">${I.phone}<span>Hotline tư vấn: <a href="tel:18001234">1800 1234</a> (demo)</span></li>
             <li class="dealer-line" style="color:inherit">${I.mail}<span><a href="mailto:tuvan@mercedes-demo.vn">tuvan@mercedes-demo.vn</a></span></li>
             <li class="dealer-line" style="color:inherit">${I.clock}<span>Thứ 2 – Chủ nhật: 8:00 – 18:00</span></li>
-            <li class="dealer-line" style="color:inherit">${I.pin}<span><a href="dealers.html">Xem hệ thống đại lý toàn quốc</a></span></li></ul></div>
+            <li class="dealer-line" style="color:inherit">${I.pin}<span><a href="dealers.html">Xem hệ thống đại lý toàn quốc</a></span></li></ul>
+            <div class="footer-map" id="footer-map"></div></div>
         </div>
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} Mercedes-Benz – Website demo giới thiệu sản phẩm. Giá bán chỉ mang tính tham khảo.</span>
-          <nav><button class="linklike" data-policy="privacy">Chính sách bảo mật</button><button class="linklike" data-policy="terms">Điều khoản sử dụng</button><a href="admin.html">Quản trị</a></nav>
+          <nav><button class="linklike" data-policy="privacy">Chính sách bảo mật</button><button class="linklike" data-policy="terms">Điều khoản sử dụng</button><button class="linklike" id="open-credits">Nguồn ảnh</button><a href="admin.html">Quản trị</a></nav>
         </div>
       </div>
     </footer>
@@ -426,13 +445,32 @@
       <a class="btn btn-primary btn-sm" href="compare.html">So sánh ngay</a>
     </div>`;
     $$('[data-policy]').forEach((b) => b.addEventListener('click', () => openPolicy(b.dataset.policy)));
+    $('#open-credits').addEventListener('click', openCredits);
     $('#compare-clear').addEventListener('click', () => { compare.clear(); toast('Đã xoá danh sách so sánh', 'info'); });
+  }
+
+  /* ---------- Nguồn ảnh (bắt buộc với giấy phép CC BY / CC BY-SA) ---------- */
+  function creditLinks(c) {
+    return `<a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.author)} / Wikimedia Commons</a>, <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>${c.edited ? `, đã chỉnh sửa (${esc(c.edited)})` : ''}`;
+  }
+  function creditHTML(url) { const c = CarPhotos.credit(url) || CarPhotos.dealerCredit(url); return c ? 'Ảnh: ' + creditLinks(c) : ''; }
+  function openCredits() {
+    modal({
+      title: 'Nguồn ảnh', size: 'modal-lg',
+      body: `<p class="muted" style="margin-top:0">Ảnh xe, kể cả banner trang chủ, lấy từ Wikimedia Commons theo giấy phép tự do, được thu nhỏ và có thể bị cắt khung khi hiển thị. Ảnh đại diện là ảnh đã chỉnh sửa: xe được tách khỏi nền gốc, thay biển số, làm sạch chi tiết và đặt vào showroom dựng bằng đồ hoạ; ảnh dựng dùng cùng giấy phép với ảnh gốc.</p>
+        ${CarPhotos.credits().map((c) => `<h4 style="margin:0 0 6px">${esc(c.name)}</h4><ul class="credit-list photo-credit">${c.items.map((x) => `<li>${esc(x.caption)}: ${creditLinks(x)}</li>`).join('')}</ul>`).join('')}
+        <h4 style="margin:0 0 6px">Ảnh đại lý</h4><p class="muted" style="margin:0 0 6px">Ảnh minh hoạ, chụp showroom Mercedes-Benz ở nước khác.</p>
+        <ul class="credit-list photo-credit">${CarPhotos.dealerCredits().map((x) => `<li>${esc(x.caption)}: ${creditLinks(x)}</li>`).join('')}</ul>`,
+      footer: '<button class="btn btn-dark btn-sm" data-close>Đóng</button>'
+    });
   }
 
   function openPolicy(type) {
     const content = type === 'privacy'
-      ? `<p>Website demo này lưu dữ liệu <b>hoàn toàn trên trình duyệt của bạn</b> (SQLite trong LocalStorage). Không có máy chủ nào nhận thông tin.</p>
-         <ul><li>Thông tin đăng ký lái thử và yêu cầu báo giá chỉ dùng để minh hoạ chức năng.</li><li>Danh sách yêu thích và so sánh được lưu cục bộ để không mất khi tải lại trang.</li>
+      ? `<p>Website demo này lưu dữ liệu <b>trên trình duyệt của bạn</b> (SQLite trong LocalStorage), trừ hai dịch vụ bên ngoài nêu dưới đây.</p>
+         <ul><li><b>Trợ lý AI:</b> câu hỏi bạn gõ được gửi tới OpenRouter và nhà cung cấp model AI để trả lời. Đừng nhập thông tin cá nhân vào khung chat.</li>
+         <li><b>Google Maps:</b> khi bản đồ hiện ra, trình duyệt kết nối tới Google theo chính sách riêng của Google.</li>
+         <li>Thông tin đăng ký lái thử và yêu cầu báo giá không gửi đi đâu, chỉ dùng để minh hoạ chức năng.</li><li>Danh sách yêu thích và so sánh được lưu cục bộ để không mất khi tải lại trang.</li>
          <li>Bạn có thể xoá toàn bộ dữ liệu bằng cách xoá dữ liệu trang web trong trình duyệt hoặc dùng chức năng "Khôi phục dữ liệu mẫu" trong trang quản trị.</li></ul>`
       : `<ul><li>Giá bán, thông số và trang bị trên website chỉ mang tính tham khảo, có thể thay đổi theo thời điểm và đại lý.</li>
          <li>Website không xử lý thanh toán và không kết nối hệ thống bán hàng chính thức.</li><li>Hình ảnh minh hoạ có thể khác với xe thực tế.</li>
@@ -548,6 +586,8 @@
     pageTransitions();
     try {
       await window.DBInit();
+      document.dispatchEvent(new Event('db:ready'));
+      footerMap();
       fav.sync(); compare.sync();
       bindGlobalActions();
       await fn();
@@ -566,7 +606,7 @@
   }
 
   window.App = {
-    I, STAR_SVG, $, $$, esc, fmt, params, debounce, todayISO, repo, img, thumb, artInfo, shortEngine,
+    I, STAR_SVG, $, $$, esc, fmt, params, debounce, todayISO, repo, img, thumb, creditHTML, maps, artInfo, shortEngine,
     fav, compare, refreshBadges, carCard, toast, modal, confirm: confirmBox, valid, validateForm, R, field,
     clearErrorsOnInput, openQuote, reveal, start, openSearch
   };

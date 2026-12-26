@@ -4,7 +4,7 @@
     {
       "name": "mercedes-site",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5520"],
+      "runtimeArgs": ["server.py", "5520"],
       "port": 5520
     }
   ]

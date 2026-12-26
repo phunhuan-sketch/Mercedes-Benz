@@ -1,14 +1,14 @@
 /* Trang chủ */
 App.start(() => {
   const { $, $$, esc, fmt, repo, thumb, img, I } = App;
-  const P = Seed.PHOTOS, U = Seed.photo;
+  const photo = CarPhotos.path; // ảnh theo số trong photos.js
 
   /* ---------- Banner chuyển ảnh ---------- */
   const slides = [
-    { img: U(P.amgDark, 2000), cap: 'Mercedes-AMG GT' },
-    { img: U(P.gClass, 2000), cap: 'Mercedes-AMG G 63' },
-    { img: U(P.amgSilver, 2000), cap: 'Mercedes-AMG GT Coupé' },
-    { img: U(P.grille, 2000), cap: 'Mercedes-AMG Performance' }
+    { img: photo(65), cap: 'Mercedes-AMG GT 63 4MATIC+ Coupé' },
+    { img: photo(76), cap: 'Mercedes-AMG G 63' },
+    { img: photo(71), cap: 'Mercedes-AMG SL 43' },
+    { img: photo(22), cap: 'Mercedes-Benz S 450 4MATIC' }
   ];
   const host = $('#hero-slides'), dots = $('#hero-dots'), cap = $('#hero-caption');
   host.innerHTML = slides.map((s, i) => `<div class="hero-slide" style="background-image:url('${s.img}')" role="img" aria-label="${esc(s.cap)}" data-i="${i}"></div>`).join('');
@@ -63,12 +63,18 @@ App.start(() => {
   /* ---------- Công nghệ ---------- */
   const sCar = repo.cars("cars.line='S-Class'")[0];
   const eCar = repo.cars("cars.line='EQS'")[0];
+  // Ảnh thứ n thuộc một loại của mẫu xe; không có thì dùng ảnh render
+  const carPhoto = (car, type, art, n = 0) => {
+    if (!car) return photo(20);
+    const list = repo.car(car.id).images.filter((x) => x.type === type);
+    return img((list[n] || list[0] || { url: art }).url, car);
+  };
   const techs = [
-    ['Mercedes-Benz Intelligent Drive', 'Tập hợp các hệ thống hỗ trợ lái bán tự động: giữ khoảng cách DISTRONIC, đánh lái chủ động, chuyển làn tự động và phanh khẩn cấp. Xe "nhìn" xung quanh bằng radar, camera và cảm biến siêu âm để chủ động bảo vệ bạn.', U(P.amgSilver, 1200)],
-    ['Hệ thống MBUX', 'Mercedes-Benz User Experience – hệ thống thông tin giải trí trí tuệ nhân tạo, hiểu giọng nói tự nhiên với "Hey Mercedes", học thói quen người lái và hỗ trợ Head-up Display thực tế tăng cường.', sCar ? img('art:cockpit', sCar) : U(P.dark, 1200)],
-    ['Công nghệ an toàn chủ động', 'PRE-SAFE® dự đoán va chạm, căng đai, đóng cửa sổ và phát "âm hồng" bảo vệ thính giác. Active Brake Assist, Blind Spot Assist, túi khí hàng ghế sau giúp mọi hành trình an tâm.', U(P.grille, 1200)],
-    ['Công nghệ động cơ điện EQ', 'Nền tảng điện EVA2 với pin dung lượng lớn đến 108 kWh, sạc nhanh DC 200 kW, phục hồi năng lượng thông minh và quãng đường đến 769 km cho một lần sạc.', eCar ? img('art:engine', eCar) : U(P.dark, 1200)],
-    ['Hệ thống hỗ trợ lái xe thông minh', 'Camera 360°, đỗ xe tự động INTELLIGENT PARK PILOT, nắp ca-pô trong suốt cho xe SUV, đánh lái bánh sau đến 10° giúp quay đầu dễ dàng như một chiếc xe nhỏ gọn.', U(P.amgDark, 1200)]
+    ['Mercedes-Benz Intelligent Drive', 'Tập hợp các hệ thống hỗ trợ lái bán tự động: giữ khoảng cách DISTRONIC, đánh lái chủ động, chuyển làn tự động và phanh khẩn cấp. Xe "nhìn" xung quanh bằng radar, camera và cảm biến siêu âm để chủ động bảo vệ bạn.', photo(106)],
+    ['Hệ thống MBUX', 'Mercedes-Benz User Experience – hệ thống thông tin giải trí trí tuệ nhân tạo, hiểu giọng nói tự nhiên với "Hey Mercedes", học thói quen người lái và hỗ trợ Head-up Display thực tế tăng cường.', carPhoto(sCar, 'cockpit', 'art:cockpit')],
+    ['Công nghệ an toàn chủ động', 'PRE-SAFE® dự đoán va chạm, căng đai, đóng cửa sổ và phát "âm hồng" bảo vệ thính giác. Active Brake Assist, Blind Spot Assist, túi khí hàng ghế sau giúp mọi hành trình an tâm.', photo(42)],
+    ['Công nghệ động cơ điện EQ', 'Nền tảng điện EVA2 với pin dung lượng lớn đến 108 kWh, sạc nhanh DC 200 kW, phục hồi năng lượng thông minh và quãng đường đến 769 km cho một lần sạc.', carPhoto(eCar, 'exterior', 'art:engine', 4)],
+    ['Hệ thống hỗ trợ lái xe thông minh', 'Camera 360°, đỗ xe tự động INTELLIGENT PARK PILOT, nắp ca-pô trong suốt cho xe SUV, đánh lái bánh sau đến 10° giúp quay đầu dễ dàng như một chiếc xe nhỏ gọn.', photo(114)]
   ];
   const list = $('#tech-list'), timg = $('#tech-img');
   list.innerHTML = techs.map((t, i) => `<li class="tech-item ${i === 0 ? 'is-open' : ''}"><button aria-expanded="${i === 0}" data-i="${i}"><span><span class="num">0${i + 1}</span>${esc(t[0])}</span></button><div class="tech-desc"><p>${esc(t[1])}</p></div></li>`).join('');
@@ -117,5 +123,5 @@ App.start(() => {
     }
   });
 
-  $('#ev-cta').style.backgroundImage = `url('${U(P.dark, 2000)}')`;
+  $('#ev-cta').style.backgroundImage = `url('${photo(104)}')`;
 });

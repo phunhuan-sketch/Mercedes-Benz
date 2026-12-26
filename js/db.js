@@ -71,11 +71,20 @@
     SQL = await loadEngine();
     const saved = localStorage.getItem(STORAGE_KEY);
     const ver = localStorage.getItem(VERSION_KEY);
-    if (saved && ver === String(window.Seed.VERSION)) {
+    const upgrade = {
+      4: window.Seed.upgradeImages,
+      5: (d) => { window.Seed.localizeImages(d); window.Seed.addShowroom(d); },
+      6: window.Seed.addShowroom,
+      7: window.Seed.swapEqs,
+      8: () => {},
+      9: () => {}
+    }[ver]; // các bản này chỉ đổi ảnh, giữ nguyên dữ liệu người dùng
+    if (saved && (upgrade || ver === String(window.Seed.VERSION))) {
       try {
         db = new SQL.Database(fromBase64(saved));
         db.exec('PRAGMA foreign_keys = ON;');
         db.exec('SELECT COUNT(*) FROM cars');
+        if (upgrade) { upgrade(db); window.Seed.dealerPhotos(db); persist(); }
       } catch (e) {
         console.warn('[DB] Dữ liệu lưu bị lỗi, khởi tạo lại', e);
         createFresh();

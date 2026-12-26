@@ -93,6 +93,7 @@ App.start(() => {
           <button class="g-nav g-next" id="g-next" aria-label="Ảnh sau">›</button>
           <button class="g-zoom" id="g-zoom">⤢ Phóng to</button>
         </div>
+        <p class="photo-credit" id="g-credit"></p>
         <div class="thumbs" id="g-thumbs"></div>
       </div>
     </div>
@@ -169,6 +170,7 @@ App.start(() => {
     gImg.style.opacity = 0;
     setTimeout(() => { gImg.src = srcOf(it); gImg.alt = `${car.name} – ${it.caption || imgs[g].label}`; gImg.dataset.car = car.id; gImg.dataset.type = it.type; gImg.dataset.fallback = ''; gImg.style.opacity = 1; }, 120);
     $('#g-label').textContent = `${imgs[g].label} · ${k + 1}/${imgs[g].list.length}`;
+    $('#g-credit').innerHTML = [esc(it.caption), App.creditHTML(it.url)].filter(Boolean).join(' · ');
     gThumbs.innerHTML = imgs[g].list.map((x, i) => `<button class="${i === k ? 'is-active' : ''}" data-k="${i}" aria-label="Ảnh ${i + 1}"><img src="${srcOf(x)}" data-car="${car.id}" data-type="${x.type}" alt="" loading="lazy"></button>`).join('');
     $$('#g-tabs button').forEach((b) => b.classList.toggle('is-active', +b.dataset.g === g));
     const single = imgs[g].list.length < 2;
@@ -181,7 +183,7 @@ App.start(() => {
   $('#g-next').addEventListener('click', (e) => { e.stopPropagation(); step(1); });
 
   const lb = $('#lightbox'), stage = $('#lb-stage'), lbImg = $('#lb-img');
-  function showLb() { lbImg.src = srcOf(cur()); $('#lb-caption').textContent = `${car.name} · ${imgs[g].label} ${k + 1}/${imgs[g].list.length} — bấm vào ảnh để phóng to`; stage.classList.remove('is-zoomed'); lbImg.style.transformOrigin = 'center'; }
+  function showLb() { lbImg.src = srcOf(cur()); const it = cur(), cr = CarPhotos.credit(it.url); $('#lb-caption').textContent = `${car.name} · ${it.caption || imgs[g].label} ${k + 1}/${imgs[g].list.length}${cr ? ` · Ảnh: ${cr.author}, ${cr.license}` : ''} — bấm vào ảnh để phóng to`; stage.classList.remove('is-zoomed'); lbImg.style.transformOrigin = 'center'; }
   const openLb = () => { showLb(); lb.classList.add('is-open'); document.body.classList.add('no-scroll'); };
   const closeLb = () => { lb.classList.remove('is-open'); document.body.classList.remove('no-scroll'); };
   $('#g-main').addEventListener('click', openLb);

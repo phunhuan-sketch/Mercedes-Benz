@@ -104,8 +104,8 @@
   CREATE INDEX IF NOT EXISTS idx_td_date ON test_drive(created_at);
   `;
 
-  const U = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-  const PHOTOS = {
+  /* Ảnh Unsplash của dữ liệu mẫu bản 4, chỉ dùng để nhận ra ảnh cũ khi nâng cấp */
+  const OLD_PHOTOS = {
     amgGrey: '1618843479313-40f8afb4b4d8',
     amgDark: '1617814076367-b759c7d7e738',
     amgRed: '1553440569-bcc63803a83d',
@@ -270,12 +270,77 @@
       [613, 108.4, 'DC 200 kW: 10–80% trong 31 phút · AC 22 kW: 5 giờ 45 phút', 'MBUX Hyperscreen, AIRMATIC, chế độ Offroad với nắp ca-pô trong suốt']]
   ];
 
-  /* Ảnh thật dùng cho một số mẫu (còn lại render SVG) */
-  const REAL_PHOTOS = {
-    'Mercedes-AMG GT 63 4MATIC+ Coupé': { thumb: PHOTOS.amgGrey, exterior: [PHOTOS.amgGrey, PHOTOS.amgRed, PHOTOS.amgYellow, PHOTOS.amgSilver, PHOTOS.amgDark], engine: [PHOTOS.engine] },
-    'Mercedes-AMG G 63': { thumb: PHOTOS.gClass, exterior: [PHOTOS.gClass], engine: [PHOTOS.engine] },
-    'Mercedes-AMG C 63 S E PERFORMANCE': { exterior: [PHOTOS.grille], engine: [PHOTOS.engine] }
-  };
+  /** Ảnh ban đầu của một mẫu xe: ảnh thật trong photos.js, ảnh render SVG cho phần chưa có ảnh thật */
+  function defaultImages(name, isElectric) {
+    const real = window.CarPhotos.forCar(name);
+    if (!real) {
+      return [['thumb', 'art:exterior', 'Ảnh đại diện'], ['exterior', 'art:exterior', 'Ngoại thất – thân xe'], ['exterior', 'art:exterior-rear', 'Ngoại thất – góc đối diện'],
+        ['interior', 'art:interior', 'Nội thất'], ['cockpit', 'art:cockpit', 'Khoang lái'], ['engine', 'art:engine', isElectric ? 'Pin & mô-tơ điện' : 'Động cơ']]
+        .map(([type, url, caption]) => ({ type, url, caption }));
+    }
+    if (!real.some((x) => x.type === 'engine')) real.push({ type: 'engine', url: 'art:engine', caption: isElectric ? 'Sơ đồ minh hoạ pin & mô-tơ điện' : 'Hình minh hoạ động cơ' });
+    return real;
+  }
+
+  /** Nâng cấp DB phiên bản 5: đổi URL Wikimedia sang ảnh đã lưu trong assets/img/cars */
+  function localizeImages(db) {
+    const res = db.exec("SELECT id, url FROM car_images WHERE url LIKE 'https://thumb.wikimedia.org/%'");
+    (res.length ? res[0].values : []).forEach(([id, u]) => {
+      const path = window.CarPhotos.localPath(u);
+      if (path) db.run('UPDATE car_images SET url = ? WHERE id = ?', [path, id]);
+    });
+  }
+
+  /** Nâng cấp DB phiên bản 6: thêm ảnh showroom và dùng làm ảnh đại diện nếu quản trị viên chưa đổi ảnh đại diện */
+  function addShowroom(db) {
+    const res = db.exec('SELECT id, name FROM cars');
+    (res.length ? res[0].values : []).forEach(([id, name]) => {
+      const old = window.CarPhotos.oldThumb(name);
+      if (!old) return;
+      const url = window.CarPhotos.showroom(name);
+      db.run("UPDATE car_images SET url = ? WHERE car_id = ? AND type = 'thumb' AND url = ?", [url, id, old]);
+      db.run("INSERT INTO car_images (car_id,type,url,caption,sort) VALUES (?,'exterior',?,?,(SELECT COALESCE(MIN(sort),0) - 1 FROM car_images WHERE car_id = ?))", [id, url, window.CarPhotos.SHOWROOM_CAPTION, id]);
+    });
+  }
+
+  /** Nâng cấp DB phiên bản 7: đổi ảnh showroom của EQS 450+ sang xe đen, góc bên hông */
+  function swapEqs(db) {
+    const old = 'assets/img/showroom/110-mercedes-benz-eqs-450-zaa-297123-front.jpg';
+    const res = db.exec(`SELECT DISTINCT car_id FROM car_images WHERE url = '${old}'`);
+    (res.length ? res[0].values : []).forEach(([id]) => {
+      db.run('UPDATE car_images SET url = ? WHERE car_id = ? AND url = ?', [window.CarPhotos.showroom('Mercedes-Benz EQS 450+'), id, old]);
+      db.run("INSERT INTO car_images (car_id,type,url,caption,sort) VALUES (?,'exterior',?,?,(SELECT MAX(sort) FROM car_images WHERE car_id = ? AND type = 'exterior'))",
+        [id, window.CarPhotos.path(120), 'Màu đen Obsidian – bên hông', id]);
+    });
+  }
+
+  /** Nâng cấp DB phiên bản 9 trở xuống: thay hình vẽ (và ảnh Munich của bản 9) của đại lý mẫu bằng ảnh thật, giữ ảnh quản trị viên đã đổi */
+  function dealerPhotos(db) {
+    DEALERS.forEach(([name]) => db.run("UPDATE dealers SET image = ? WHERE name = ? AND image IN ('art:showroom', 'assets/img/dealers/munich.jpg')", [window.CarPhotos.dealer(name), name]));
+  }
+
+  /** Nâng cấp DB phiên bản 4: thay ảnh mẫu cũ bằng ảnh xe thật, giữ nguyên ảnh người quản trị đã thêm và mọi dữ liệu khác */
+  function upgradeImages(db) {
+    const oldSeed = Object.values(OLD_PHOTOS).map((id) => `https://images.unsplash.com/photo-${id}?`);
+    const isSeed = (u) => u.startsWith('art:') || oldSeed.some((p) => u.startsWith(p));
+    const res = db.exec('SELECT id, name, is_electric FROM cars');
+    db.exec('BEGIN');
+    try {
+      (res.length ? res[0].values : []).forEach(([id, name, ev]) => {
+        if (!window.CarPhotos.forCar(name)) return;
+        const rows = db.exec(`SELECT id, type, url FROM car_images WHERE car_id = ${id} ORDER BY sort, id`);
+        const all = rows.length ? rows[0].values : [];
+        const custom = all.filter((r) => !isSeed(r[2]));
+        const customThumb = custom.some((r) => r[1] === 'thumb');
+        all.filter((r) => isSeed(r[2])).forEach((r) => db.run('DELETE FROM car_images WHERE id = ?', [r[0]]));
+        let s = custom.length;
+        custom.forEach((r, i) => db.run('UPDATE car_images SET sort = ? WHERE id = ?', [i, r[0]]));
+        defaultImages(name, ev).filter((x) => !(customThumb && x.type === 'thumb'))
+          .forEach((x) => db.run('INSERT INTO car_images (car_id,type,url,caption,sort) VALUES (?,?,?,?,?)', [id, x.type, x.url, x.caption, s++]));
+      });
+      db.exec('COMMIT');
+    } catch (e) { db.exec('ROLLBACK'); throw e; }
+  }
 
   const LINES = [
     { key: 'C-Class', name: 'Mercedes-Benz C-Class', lines: ['C-Class'], segment: 'Sedan hạng sang cỡ nhỏ' },
@@ -343,20 +408,11 @@
       const hpTxt = `${hp} mã lực`;
       insSpec.run([id, engine, sp[0], hpTxt, sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], sp[7], `${seats} chỗ`, ...T.f]);
 
-      const real = REAL_PHOTOS[name] || {};
-      let s = 0;
-      insImg.run([id, 'thumb', real.thumb ? U(real.thumb, 900) : 'art:exterior', 'Ảnh đại diện', s++]);
-      (real.exterior || []).forEach((p) => insImg.run([id, 'exterior', U(p), 'Ngoại thất', s++]));
-      insImg.run([id, 'exterior', 'art:exterior', 'Ngoại thất – thân xe', s++]);
-      insImg.run([id, 'exterior', 'art:exterior-rear', 'Ngoại thất – góc đối diện', s++]);
-      insImg.run([id, 'interior', 'art:interior', 'Nội thất', s++]);
-      insImg.run([id, 'cockpit', 'art:cockpit', 'Khoang lái', s++]);
-      (real.engine || []).forEach((p) => insImg.run([id, 'engine', U(p), 'Khoang động cơ', s++]));
-      insImg.run([id, 'engine', 'art:engine', fuel === 'Điện' ? 'Pin & mô-tơ điện' : 'Động cơ', s++]);
+      defaultImages(name, fuel === 'Điện').forEach((x, s) => insImg.run([id, x.type, x.url, x.caption, s]));
     });
 
     const insDealer = db.prepare('INSERT INTO dealers (name,city,address,phone,hours,image,description) VALUES (?,?,?,?,?,?,?)');
-    DEALERS.forEach((d) => insDealer.run([d[0], d[1], d[2], d[3], d[4], 'art:showroom', d[5]]));
+    DEALERS.forEach((d) => insDealer.run([d[0], d[1], d[2], d[3], d[4], window.CarPhotos.dealer(d[0]) || 'art:showroom', d[5]]));
 
     // Lượt đăng ký mẫu trải đều 14 ngày gần nhất để có dữ liệu thống kê
     const cars = db.exec('SELECT id, name FROM cars')[0].values;
@@ -394,5 +450,5 @@
     [insCar, insVer, insImg, insSpec, insDealer, insTd, insQ].forEach((st) => st.free());
   }
 
-  window.Seed = { VERSION: 4, SCHEMA, apply, LINES, PHOTOS, photo: U };
+  window.Seed = { VERSION: 10, SCHEMA, apply, upgradeImages, localizeImages, addShowroom, swapEqs, dealerPhotos, LINES };
 })();
